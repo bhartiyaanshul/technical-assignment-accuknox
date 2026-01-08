@@ -1,0 +1,53 @@
+Candidate Technical Assessment: AI/ML Trainee
+
+1. Self-Assessment (AI, ML, DL, LLM)
+
+Given my 1.5 years of professional experience in technical environments and my trajectory as a self-directed learner, I rate my current proficiency as follows:
+[A = can code independently; B = can code under supervision; C = have little or no understanding]
+
+Artificial Intelligence (AI): B
+Machine Learning (ML): B
+Deep Learning (DL): B
+Large Language Models (LLM): B
+
+Refining my stance: While I have the foundational knowledge to execute most standard implementations independently, I rate myself as "B" to remain intellectually honest about the complexities of production-level optimization. I am a high-velocity learner; I bridge knowledge gaps through rigorous research and am comfortable moving from a conceptual understanding to a functional code implementation rapidly.
+
+2. Key Architectural Components of an LLM-Based Chatbot
+
+To build a production-grade chatbot that is context-aware and factually accurate, the industry-standard approach is Retrieval-Augmented Generation (RAG). This prevents "hallucinations" by providing the LLM with a specific, authoritative knowledge base to reference before it generates a response.
+
+High-Level Architecture The system is divided into two main phases: the Ingestion Pipeline (pre-processing data) and the Inference Pipeline (handling the user query).
+
+Core Components
+
+Data Ingestion & Chunking: Raw data (PDFs, Wikis, Databases) is broken into smaller "chunks." This is vital because LLMs have a limited context window; they can only process a specific amount of data at once.
+
+Embedding Model: Each chunk is passed through an embedding model (e.g., OpenAI’s text-embedding-3 or HuggingFace’s models) which converts text into a high-dimensional numerical vector.
+
+Vector Database: The "storage" for these vectors. It allows for mathematical similarity searches rather than simple keyword matches.
+
+Orchestrator (The "Brain"): Frameworks like LangChain or LlamaIndex manage the logic flow between the user, the database, and the LLM.
+
+The LLM: The generative engine (e.g., GPT-4o, Claude 3.5, or Llama 3) that takes the retrieved context and the user’s question to synthesize a coherent answer.
+
+3. Understanding Vector Databases
+
+Traditional relational databases (SQL) are designed for exact matches—searching for a specific ID or a keyword. However, AI deals with unstructured data (meaning, intent, and relationships).
+
+A Vector Database stores data as mathematical coordinates in a multi-dimensional space. If you search for "feline," a traditional database might return nothing if the text only contains the word "cat." A vector database understands that "feline" and "cat" are semantically close in high-dimensional space and retrieves the relevant text based on intent rather than syntax.
+
+Hypothetical Problem Selection
+
+Problem Statement: Developing a Corporate Internal Legal Research Assistant for a mid-sized law firm that needs to query 50,000+ sensitive legal documents with high precision and strict data privacy.
+
+Choice: Weaviate (Self-hosted/Private Cloud)
+
+Why Weaviate?
+
+Hybrid Search: Legal queries often require a mix of semantic meaning ("What does this clause imply?") and keyword precision ("Find the exact case number TX-409"). Weaviate excels at combining vector search with traditional BM25 keyword search.
+
+Data Sovereignty: Since legal data is highly sensitive, using a managed SaaS service might raise compliance issues. Weaviate is open-source and can be deployed on-premise or in a private VPC to ensure data never leaves the firm's control.
+
+Modular Architecture: It allows for "pluggable" modules. I can swap out embedding models or LLM providers easily as the field evolves, ensuring the system doesn't become obsolete.
+
+Metadata Filtering: In legal tech, you often need to filter by "Date," "Jurisdiction," or "Client ID" before performing a vector search. Weaviate handles complex metadata filtering with high performance.
